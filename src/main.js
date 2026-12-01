@@ -6,12 +6,43 @@ import { hideElement, showElement, toggleElementVisibility, customICSSort } from
 export let calendarPresent = false;
 export let ICALData = null
 export let updates = []
+export let settings = null
 
+
+// Hooks and callbacks
 const icsUploadInput = document.getElementById('ics-upload');
 icsUploadInput.addEventListener('change', handleFileUpload);
 
 const searchButton = document.getElementById('searchForm')
 searchButton.addEventListener('submit', handleSearch)
+
+document.getElementById('accent-background').addEventListener('input', (event) => {
+  changeColor('--accent-background', event.target.value)
+})
+
+document.getElementById('accent-background-hover').addEventListener('input', (event) => {
+  changeColor('--accent-background-hover', event.target.value)
+})
+
+document.getElementById('button-primary').addEventListener('input', (event) => {
+  changeColor('--button-primary', event.target.value)
+})
+
+document.getElementById('button-primary-hover').addEventListener('input', (event) => {
+  changeColor('--button-primary-hover', event.target.value)
+})
+
+document.getElementById('button-danger').addEventListener('input', (event) => {
+  changeColor('--button-danger', event.target.value)
+})
+
+document.getElementById('button-danger-hover').addEventListener('input', (event) => {
+  changeColor('--button-danger-hover', event.target.value)
+})
+
+document.getElementById('text-color').addEventListener('input', (event) => {
+  changeColor('--text-color', event.target.value)
+})
 
 
 function findICALData() {
@@ -23,6 +54,27 @@ function findICALData() {
   }
   console.log("Could not find ICALData in Local Storage.")
   return false;
+}
+
+function findSettingsData() {
+  const lsSettings = JSON.parse(localStorage.getItem("settings"));
+  if (!(lsSettings === null)) {
+    settings = lsSettings;
+    console.log(`Loaded settings from Local Storage.`)
+    return true;
+  }
+  console.log("Could not find settings in Local Storage.")
+  return false;
+}
+
+export function changeColor(varName, color) {
+  document.documentElement.style.setProperty(varName, color);
+  if (settings !== null) {
+    settings[varName] = color
+  } else {
+    settings = {varName: color}
+  }
+  localStorage.setItem("settings", JSON.stringify(settings))
 }
 
 function handleFileUpload(event) {
@@ -143,6 +195,12 @@ if (findICALData()) {
   calendarPresent = true;
 }
 
+if (findSettingsData()) {
+  for (const [key, value] of Object.entries(settings)) {
+      document.documentElement.style.setProperty(key, value);
+  }
+}
+
 createMetricCard("total-classes-left", "TOTAL CLASSES LEFT", "number", getTotalClasses);
 createMetricCard("time-left-in-this-class", "TIME LEFT IN THIS CLASS", "number", getTimeLeftInThisClass);
 createMetricCard("time-left-in-school", "TIME LEFT IN SCHOOL", "number", getTimeLeftInSchool);
@@ -152,11 +210,9 @@ createMetricCard("num-classes-left", "CLASS BY CLASS BREAKDOWN", "table", getNum
 if (calendarPresent) {
   hideDropdown('uploadInstructionsDrowndown');
   hideDropdown('settingsDropdown');
-  showElement('calendar');
 } else {
   showDropdown('uploadInstructionsDrowndown');
   showDropdown('settingsDropdown');
-  hideElement('calendar');
 }
 
 runUpdates();

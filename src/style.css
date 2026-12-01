@@ -3,10 +3,13 @@
   --button-primary-hover: #50c2fb;
   --button-danger: #ff3321;
   --button-danger-hover: #fb6a65;
-  --dropdown-background: #afdeff;
-  --dropdown-background-hover: #bde4ff;
-  --small-caps-color: #000000;
-  --metric-color: #000000;
+  --accent-background: #afdeff;
+  --accent-background-hover: #bde4ff;
+  --text-color: #000000;
+}
+
+h1, h2, h3, h4, h5, h6, p, i, b, strong, em, span, li, td, th {
+  color: var(--text-color);
 }
 
 body {
@@ -18,7 +21,7 @@ body {
 }
 
 .header {
-  background-color: #afdeff;
+  background-color: var(--accent-background);
   padding: 1rem;
   text-align: center;
 }
@@ -34,7 +37,7 @@ body {
 }
 
 .dropdown {
-  background-color: var(--dropdown-background);
+  background-color: var(--accent-background);
   padding: 3px;
   border-radius: 4px;
   margin-top: 10px;
@@ -42,7 +45,7 @@ body {
 }
 
 .dropdown:has(.dropdown-descriptor:hover) {
-  background-color: var(--dropdown-background-hover);
+  background-color: var(--accent-background-hover);
   transition: background-color 0.1s ease-in-out;
 }
 
@@ -99,7 +102,7 @@ body {
 }
 
 .metric-card {
-  background-color: var(--dropdown-background);
+  background-color: var(--accent-background);
   border-radius: 6px;
   padding: 6px;
   margin: 6px;
@@ -116,7 +119,7 @@ body {
   font-weight: 600;
   font-size: large;
   text-align: center;
-  color: var(--small-caps-color)
+  color: var(--text-color)
 }
 
 .small-caps {
@@ -124,7 +127,7 @@ body {
   font-weight: 600;
   font-size: large;
   text-align: center;
-  color: var(--small-caps-color)
+  color: var(--text-color)
 }
 
 .metric.number {
@@ -132,14 +135,14 @@ body {
   margin: 1px;
   font-size: 8rem;
   text-align: center;
-  color: var(--metric-color)
+  color: var(--text-color)
 }
 
 .metric.table {
   padding: 1px;
   margin: auto;
   font-size: 1rem;
-  color: var(--metric-color);
+  color: var(--text-color);
   display: flex;
   justify-content: center;
 }
@@ -157,7 +160,7 @@ body {
   margin: auto;
   font-size: 8rem;
   text-align: center;
-  color: var(--metric-color)
+  color: var(--text-color)
 }
 
 div.search-result {
@@ -189,4 +192,16 @@ div.search-result {
   bottom: 84px;
   right: 7px;
   width: 64px;
+}
+
+.colour-input {
+  margin: 8px;
+}
+
+.colour-input-div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: auto;
+  justify-content: center;
 }
