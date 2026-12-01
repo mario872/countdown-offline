@@ -163,29 +163,33 @@ export function getNumClassesLeft(id) {
 
     classesTable.sort(customClassesLeftSort)
 
-    if (metricStat.getHTML() === "") {
-      createClassesTable(id, classesTable)
-    } else {
-      for (let i = 0; i < classesTable.length; i++) {
-        for (const [key, value] of Object.entries(classesTable[i])) {
-          const cell = document.getElementById(`metric-table-${id}-${classesTable[i]["classId"]}-${key}`)
-          if (key !== "classId") {
-            if (key === "secondsLeft") {
-              if (value > 4800) {
-                cell.textContent = `${Math.round(value/3600*10)/10}h`;
-              } else if (value > 600) {
-                cell.textContent = `${Math.floor(value/60)}m`;
-              } else {
-                cell.textContent = `${value}s`;
-              }
-            }
-            else {
-              cell.textContent = value
-            }
-          }
-        }
-      }
-    }
+    // if (metricStat.getHTML() === "") {
+    //   createClassesTable(id, classesTable)
+    // } else {
+    //   for (let i = 0; i < classesTable.length; i++) {
+    //     for (const [key, value] of Object.entries(classesTable[i])) {
+    //       const cell = document.getElementById(`metric-table-${id}-${classesTable[i]["classId"]}-${key}`)
+    //       if (key !== "classId") {
+    //         if (key === "secondsLeft") {
+    //           if (value > 4800) {
+    //             cell.textContent = `${Math.round(value/3600*10)/10}h`;
+    //           } else if (value > 600) {
+    //             cell.textContent = `${Math.floor(value/60)}m`;
+    //           } else {
+    //             cell.textContent = `${value}s`;
+    //           }
+    //         }
+    //         else {
+    //           cell.textContent = value
+    //         }
+    //       }
+    //     }
+    //   }
+    // }
+
+    metricStat.replaceChildren();
+    createClassesTable(id, classesTable);
+
 
     
 
