@@ -104,7 +104,7 @@ function createClassesTable(id, classesData) {
       const cell = document.createElement("td");
       if (key !== "classId") {
         if (key === "secondsLeft") {
-          if (value > 86400) {
+          if (value > 4800) {
             cell.textContent = `${Math.round(value/3600*10)/10}h`;
           } else if (value > 600) {
             cell.textContent = `${Math.floor(value/60)}m`;
@@ -171,7 +171,7 @@ export function getNumClassesLeft(id) {
           const cell = document.getElementById(`metric-table-${id}-${classesTable[i]["classId"]}-${key}`)
           if (key !== "classId") {
             if (key === "secondsLeft") {
-              if (value > 86400) {
+              if (value > 4800) {
                 cell.textContent = `${Math.round(value/3600*10)/10}h`;
               } else if (value > 600) {
                 cell.textContent = `${Math.floor(value/60)}m`;
