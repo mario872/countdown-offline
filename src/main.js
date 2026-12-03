@@ -44,6 +44,18 @@ document.getElementById('text-color').addEventListener('input', (event) => {
   changeColor('--text-color', event.target.value)
 })
 
+document.getElementById('button-text-color').addEventListener('input', (event) => {
+  changeColor('--button-text-color', event.target.value)
+})
+
+document.getElementById('background-color').addEventListener('input', (event) => {
+  changeColor('--background-color', event.target.value)
+})
+
+document.getElementById('danger-button-text-color').addEventListener('input', (event) => {
+  changeColor('--button-danger-text', event.target.value)
+})
+
 
 function findICALData() {
   const lsICALData = JSON.parse(localStorage.getItem("ICALData"));

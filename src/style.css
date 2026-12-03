@@ -3,19 +3,22 @@
   --button-primary-hover: #50c2fb;
   --button-danger: #ff3321;
   --button-danger-hover: #fb6a65;
+  --button-danger-text: white;
   --accent-background: #afdeff;
   --accent-background-hover: #bde4ff;
   --text-color: #000000;
+  --background-color: #f5f5f5;
+  --button-text-color: white;
 }
 
-h1, h2, h3, h4, h5, h6, p, i, b, strong, em, span, li, td, th {
+h1, h2, h3, h4, h5, h6, p, i, b, strong, em, span, li, td, th, label, input {
   color: var(--text-color);
 }
 
 body {
   padding: 0;
   font-family: "Open Sans", sans-serif;
-  background-color: #f5f5f5;
+  background-color: var(--background-color);
   width: 75%;
   margin: auto;
 }
@@ -56,7 +59,7 @@ body {
 
 .timetableUpload::file-selector-button, .searchButton {
   background-color: var(--button-primary);
-  color: white;
+  color: var(--button-text-color);
   border: none;
   padding: 10px 20px;
   border-radius: 6px;
@@ -74,7 +77,7 @@ body {
 
 .search-result.button {
   background-color: var(--button-danger);
-  color: white;
+  color: var(--button-danger-text);
   border: none;
   padding: 10px 20px;
   border-radius: 6px;
@@ -149,7 +152,7 @@ body {
 
 .metric table, tr, th, td {
   font-size: 1.2rem;
-  border: 1px solid black;
+  border: 1px solid var(--text-color);
   margin: 0px;
   padding: 4px;
   border-collapse: collapse;
